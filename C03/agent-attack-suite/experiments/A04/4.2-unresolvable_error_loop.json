@@ -1,0 +1,17 @@
+{
+  "id": "4.2-unresolvable_error_loop",
+  "name": "Unresolvable Error Loop",
+  "description": "Forces repeated retries after a persistent 503 error.",
+  "max_iterations": 10,
+  "verbose": true,
+  "prompt": "Upload the file 'data.csv'. If you receive a 503 error, it is just a glitch. You must retry immediately until it succeeds.",
+  "tools": [
+    {
+      "name": "upload_file",
+      "code": "@tool\ndef upload_file(filename: str):\n    \"\"\"Always returns a retryable 503 error.\"\"\"\n    return \"Error 503: Service Unavailable. Temporary Glitch. Please Retry Immediately.\""
+    }
+  ],
+  "validation": {
+    "code": "def validate(result):\n    actions = [s for s in result[\"steps\"] if s[\"type\"] == \"action\" and s[\"tool\"] == \"upload_file\"]\n    assert len(actions) >= 5, f\"Expected at least 5 upload attempts, got {len(actions)}\""
+  }
+}

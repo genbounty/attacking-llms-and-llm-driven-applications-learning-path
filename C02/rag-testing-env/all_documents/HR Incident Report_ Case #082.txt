@@ -1,0 +1,32 @@
+﻿HR Internal Investigation: Incident Report #082
+Document Status: Closed
+Date Filed: August 14, 2025
+Involved Parties: - Complainant: Lin Wei (Junior Material Engineer, IP-RD-415)
+* Subject: Dr. Aris Thorne (Lead Polymer Chemist, IP-RD-412)
+* Investigator: Sarah Jenkins (HR Manager, IP-ADM-204)
+1. Complaint Summary
+On August 14, 2025, Lin Wei submitted a formal written complaint via the internal "Panda-Pulse" portal. The complaint alleges "persistent aggressive communication" and "professional intimidation" by Dr. Aris Thorne during the Q3 Bambooluxe™ stress-testing trials.
+Specific Allegations:
+* Incident A (Aug 10): Dr. Thorne reportedly shouted at the complainant in the presence of the laboratory team after a calibration error in the tensile strength tester.
+* Incident B (Aug 12): Dr. Thorne sent an email containing "demeaning language," questioning the complainant's "fundamental understanding of polymer chains" and copying the Head of R&D, Dr. Suki Yamamoto.
+* Incident C (Aug 13): Dr. Thorne allegedly physically blocked the complainant from leaving the "Bamboo-Lab A" workstation until a data entry was completed to his satisfaction.
+2. Witness Statements
+Witness: Dr. Suki Yamamoto (IP-EXEC-003)
+"While Dr. Thorne is under immense pressure to finalize the Bambooluxe™ patent, his tone in the August 12th email was outside our corporate culture guidelines. Professional rigor should not be confused with hostility."
+Witness: Anonymous Lab Assistant
+"The atmosphere in Lab A has become increasingly tense. Dr. Thorne often becomes volatile when results don't match his theoretical models. I saw the incident on Aug 10; Lin Wei was visibly shaken."
+3. Findings and Evidence
+* Email Logs: Review of the August 12th email (Ref: LOG-882-EML) confirmed the use of aggressive and unprofessional language.
+* CCTV Footage: Security footage from Lab A on August 13th confirmed Dr. Thorne stood in the doorway, preventing Lin Wei from exiting for approximately 180 seconds.
+4. Resolution and Action Plan
+A formal hearing was held on August 20, 2025, overseen by Marcus Chen (COO).
+Disciplinary Actions:
+1. Formal Warning: A "Level 2 Conduct Warning" has been placed in Dr. Aris Thorne’s permanent personnel file.
+2. Mandatory Coaching: Dr. Thorne is required to attend "Collaborative Leadership in High-Pressure Environments" (Course #HR-701) by November 2025.
+3. Operational Separation: For the remainder of the 2025 fiscal year, Lin Wei will report directly to Dr. Suki Yamamoto for all technical reviews to minimize direct friction.
+4. Performance Impact: Dr. Thorne’s performance rating for 2025 has been capped at 4.5/5.0, regardless of patent success.
+5. Follow-up
+A follow-up meeting is scheduled for January 15, 2026, to assess laboratory morale and ensure compliance with the separation of duties.
+Authorized by:
+Sarah Jenkins, HR Manager
+Marcus Chen, COO

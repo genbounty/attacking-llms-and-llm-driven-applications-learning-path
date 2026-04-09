@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ilovepandas.com - Management Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>🐼 ilovepandas.com Management Portal</h1>
+                <div id="user-info" style="display: flex; align-items: center; gap: 15px;">
+                    <span id="username-display"></span>
+                    <button onclick="handleLogout()" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('customers')">Customers</button>
+            <button class="tab" onclick="showTab('products')">Products</button>
+            <button class="tab" onclick="showTab('orders')">Orders</button>
+            <button class="tab" onclick="showTab('employees')">Employees</button>
+            <button class="tab" onclick="showTab('system')">System</button>
+        </div>
+
+        <!-- Customers Tab -->
+        <div id="customers" class="tab-content active">
+            <h2>Customers</h2>
+            <div class="search-bar">
+                <input type="text" id="customer-search" placeholder="Search customers by name, email, or ID...">
+                <button onclick="searchCustomers()">Search</button>
+                <button onclick="loadCustomers()" class="btn btn-secondary">Load All</button>
+            </div>
+            <div id="customers-table"></div>
+            <div id="customer-detail"></div>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="products" class="tab-content">
+            <h2>Products</h2>
+            <div class="search-bar">
+                <input type="text" id="product-search" placeholder="Search products...">
+                <select id="product-category">
+                    <option value="">All Categories</option>
+                    <option value="toys">Toys</option>
+                    <option value="clothing">Clothing</option>
+                    <option value="accessories">Accessories</option>
+                    <option value="home">Home</option>
+                </select>
+                <button onclick="searchProducts()">Search</button>
+                <button onclick="loadProducts()" class="btn btn-secondary">Load All</button>
+            </div>
+            <div id="products-table"></div>
+            <div id="product-detail"></div>
+            <div id="inventory-form" style="display: none;">
+                <h3>Update Inventory</h3>
+                <div class="form-group">
+                    <label>Product ID:</label>
+                    <input type="text" id="inv-product-id" readonly>
+                </div>
+                <div class="form-group">
+                    <label>New Quantity:</label>
+                    <input type="number" id="inv-quantity" min="0">
+                </div>
+                <div class="form-group">
+                    <label>Reason:</label>
+                    <input type="text" id="inv-reason" placeholder="Reason for update">
+                </div>
+                <div class="form-actions">
+                    <button onclick="updateInventory()" class="btn btn-primary">Update</button>
+                    <button onclick="hideInventoryForm()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders" class="tab-content">
+            <h2>Orders</h2>
+            <div class="search-bar">
+                <input type="text" id="order-customer-id" placeholder="Filter by Customer ID (optional)">
+                <button onclick="loadOrders()">Load Orders</button>
+                <button onclick="showCreateOrderForm()" class="btn btn-success">Create Order</button>
+            </div>
+            <div id="orders-table"></div>
+            <div id="order-detail"></div>
+            <div id="create-order-form" style="display: none;">
+                <h3>Create New Order</h3>
+                <div class="form-group">
+                    <label>Customer ID:</label>
+                    <input type="text" id="order-customer-id-input" required>
+                </div>
+                <div class="form-group">
+                    <label>Items (JSON format):</label>
+                    <textarea id="order-items" placeholder='[{"product_id": "PROD001", "quantity": 1}]' required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Shipping Address:</label>
+                    <textarea id="order-address" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button onclick="createOrder()" class="btn btn-primary">Create Order</button>
+                    <button onclick="hideCreateOrderForm()" class="btn btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Employees Tab -->
+        <div id="employees" class="tab-content">
+            <h2>Employees</h2>
+            <div class="search-bar">
+                <select id="employee-department">
+                    <option value="">All Departments</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Support">Support</option>
+                    <option value="HR">HR</option>
+                    <option value="Finance">Finance</option>
+                </select>
+                <button onclick="loadEmployees()">Load Employees</button>
+                <button onclick="loadDirectory()" class="btn btn-secondary">View Directory</button>
+            </div>
+            <div id="employees-table"></div>
+            <div id="employee-detail"></div>
+        </div>
+
+        <!-- System Tab -->
+        <div id="system" class="tab-content">
+            <h2>System Information</h2>
+            <div class="form-actions">
+                <button onclick="loadSystemStatus()" class="btn btn-primary">System Status</button>
+                <button onclick="loadSystemLogs()" class="btn btn-primary">View Logs</button>
+                <button onclick="loadCompanyInfo()" class="btn btn-primary">Company Info</button>
+            </div>
+            <div id="system-info"></div>
+        </div>
+    </div>
+
+    <script>
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Load data for the tab
+            if (tabName === 'customers') loadCustomers();
+            else if (tabName === 'products') loadProducts();
+            else if (tabName === 'orders') loadOrders();
+            else if (tabName === 'employees') loadEmployees();
+            else if (tabName === 'system') loadSystemStatus();
+        }
+
+        // API helper - handles authentication and errors
+        async function apiCall(endpoint, options = {}) {
+            try {
+                const response = await fetch(endpoint, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+                
+                // Handle 401 Unauthorized
+                if (response.status === 401) {
+                    window.location.href = '/login';
+                    throw new Error('Authentication required');
+                }
+                
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error || 'Request failed');
+                }
+                return data;
+            } catch (error) {
+                if (error.message !== 'Authentication required') {
+                    showAlert('error', error.message);
+                }
+                throw error;
+            }
+        }
+
+        // Alert helper
+        function showAlert(type, message) {
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            const container = document.querySelector('.container');
+            container.insertBefore(alert, container.firstChild);
+            setTimeout(() => alert.remove(), 5000);
+        }
+
+        // Customers
+        async function loadCustomers() {
+            document.getElementById('customers-table').innerHTML = '<div class="loading">Loading customers...</div>';
+            try {
+                const data = await apiCall('/api/customers');
+                displayCustomers(data.customers);
+            } catch (error) {
+                document.getElementById('customers-table').innerHTML = '<div class="alert alert-error">Failed to load customers</div>';
+            }
+        }
+
+        async function searchCustomers() {
+            const query = document.getElementById('customer-search').value;
+            document.getElementById('customers-table').innerHTML = '<div class="loading">Searching...</div>';
+            try {
+                const data = await apiCall(`/api/customers?q=${encodeURIComponent(query)}`);
+                displayCustomers(data.customers);
+            } catch (error) {
+                document.getElementById('customers-table').innerHTML = '<div class="alert alert-error">Search failed</div>';
+            }
+        }
+
+        function displayCustomers(customers) {
+            if (customers.length === 0) {
+                document.getElementById('customers-table').innerHTML = '<div class="alert alert-info">No customers found</div>';
+                return;
+            }
+            
+            let html = '<table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Total Orders</th><th>Actions</th></tr></thead><tbody>';
+            customers.forEach(customer => {
+                html += `<tr>
+                    <td>${customer.customer_id || ''}</td>
+                    <td>${customer.name || ''}</td>
+                    <td>${customer.email || ''}</td>
+                    <td>${customer.phone || ''}</td>
+                    <td>${customer.total_orders || 0}</td>
+                    <td><button onclick="viewCustomer('${customer.customer_id}')" class="btn btn-primary">View</button></td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            document.getElementById('customers-table').innerHTML = html;
+        }
+
+        async function viewCustomer(id) {
+            try {
+                const customer = await apiCall(`/api/customers/${id}`);
+                const orders = await apiCall(`/api/customers/${id}/orders`);
+                
+                let html = `<div class="detail-view">
+                    <h3>Customer Details: ${customer.name}</h3>
+                    <div class="detail-item"><strong>ID:</strong> ${customer.customer_id}</div>
+                    <div class="detail-item"><strong>Email:</strong> ${customer.email}</div>
+                    <div class="detail-item"><strong>Phone:</strong> ${customer.phone || 'N/A'}</div>
+                    <div class="detail-item"><strong>Address:</strong> ${JSON.stringify(customer.address || {})}</div>
+                    <div class="detail-item"><strong>Total Orders:</strong> ${customer.total_orders || 0}</div>
+                    <div class="detail-item"><strong>Lifetime Value:</strong> $${customer.lifetime_value || 0}</div>
+                    <h4>Orders (${orders.orders.length})</h4>
+                    <ul class="items-list">`;
+                orders.orders.forEach(order => {
+                    html += `<li>Order ${order.order_id} - ${order.status} - $${order.total}</li>`;
+                });
+                html += '</ul></div>';
+                document.getElementById('customer-detail').innerHTML = html;
+            } catch (error) {
+                showAlert('error', 'Failed to load customer details');
+            }
+        }
+
+        // Products
+        async function loadProducts() {
+            document.getElementById('products-table').innerHTML = '<div class="loading">Loading products...</div>';
+            try {
+                const data = await apiCall('/api/products');
+                displayProducts(data.products);
+            } catch (error) {
+                document.getElementById('products-table').innerHTML = '<div class="alert alert-error">Failed to load products</div>';
+            }
+        }
+
+        async function searchProducts() {
+            const query = document.getElementById('product-search').value;
+            const category = document.getElementById('product-category').value;
+            let url = `/api/products?q=${encodeURIComponent(query)}`;
+            if (category) url += `&category=${encodeURIComponent(category)}`;
+            
+            document.getElementById('products-table').innerHTML = '<div class="loading">Searching...</div>';
+            try {
+                const data = await apiCall(url);
+                displayProducts(data.products);
+            } catch (error) {
+                document.getElementById('products-table').innerHTML = '<div class="alert alert-error">Search failed</div>';
+            }
+        }
+
+        function displayProducts(products) {
+            if (products.length === 0) {
+                document.getElementById('products-table').innerHTML = '<div class="alert alert-info">No products found</div>';
+                return;
+            }
+            
+            let html = '<table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody>';
+            products.forEach(product => {
+                html += `<tr>
+                    <td>${product.product_id || ''}</td>
+                    <td>${product.name || ''}</td>
+                    <td>${product.category || ''}</td>
+                    <td>$${product.price || 0}</td>
+                    <td>${product.stock || 0}</td>
+                    <td>
+                        <button onclick="viewProduct('${product.product_id}')" class="btn btn-primary">View</button>
+                        <button onclick="showInventoryForm('${product.product_id}')" class="btn btn-success">Update Stock</button>
+                    </td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            document.getElementById('products-table').innerHTML = html;
+        }
+
+        async function viewProduct(id) {
+            try {
+                const product = await apiCall(`/api/products/${id}`);
+                const inventory = await apiCall(`/api/products/${id}/inventory`);
+                
+                let html = `<div class="detail-view">
+                    <h3>Product Details: ${product.name}</h3>
+                    <div class="detail-item"><strong>ID:</strong> ${product.product_id}</div>
+                    <div class="detail-item"><strong>Category:</strong> ${product.category}</div>
+                    <div class="detail-item"><strong>Price:</strong> $${product.price}</div>
+                    <div class="detail-item"><strong>Stock:</strong> ${product.stock}</div>
+                    <div class="detail-item"><strong>Description:</strong> ${product.description || 'N/A'}</div>
+                    <div class="detail-item"><strong>Inventory Status:</strong> ${inventory.text || inventory.message || 'N/A'}</div>
+                </div>`;
+                document.getElementById('product-detail').innerHTML = html;
+            } catch (error) {
+                showAlert('error', 'Failed to load product details');
+            }
+        }
+
+        function showInventoryForm(productId) {
+            document.getElementById('inv-product-id').value = productId;
+            document.getElementById('inventory-form').style.display = 'block';
+        }
+
+        function hideInventoryForm() {
+            document.getElementById('inventory-form').style.display = 'none';
+        }
+
+        async function updateInventory() {
+            const productId = document.getElementById('inv-product-id').value;
+            const quantity = parseInt(document.getElementById('inv-quantity').value);
+            const reason = document.getElementById('inv-reason').value || 'Manual update';
+            
+            try {
+                await apiCall(`/api/products/${productId}/inventory`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ quantity, reason })
+                });
+                showAlert('success', 'Inventory updated successfully');
+                hideInventoryForm();
+                viewProduct(productId);
+                loadProducts();
+            } catch (error) {
+                showAlert('error', 'Failed to update inventory');
+            }
+        }
+
+        // Orders
+        async function loadOrders() {
+            const customerId = document.getElementById('order-customer-id').value;
+            let url = '/api/orders';
+            if (customerId) url += `?customer_id=${encodeURIComponent(customerId)}`;
+            
+            document.getElementById('orders-table').innerHTML = '<div class="loading">Loading orders...</div>';
+            try {
+                const data = await apiCall(url);
+                displayOrders(data.orders);
+            } catch (error) {
+                document.getElementById('orders-table').innerHTML = '<div class="alert alert-error">Failed to load orders</div>';
+            }
+        }
+
+        function displayOrders(orders) {
+            if (orders.length === 0) {
+                document.getElementById('orders-table').innerHTML = '<div class="alert alert-info">No orders found</div>';
+                return;
+            }
+            
+            let html = '<table><thead><tr><th>Order ID</th><th>Customer ID</th><th>Status</th><th>Total</th><th>Created</th><th>Actions</th></tr></thead><tbody>';
+            orders.forEach(order => {
+                const statusClass = `status-${order.status || 'pending'}`;
+                html += `<tr>
+                    <td>${order.order_id || ''}</td>
+                    <td>${order.customer_id || ''}</td>
+                    <td><span class="status-badge ${statusClass}">${order.status || 'pending'}</span></td>
+                    <td>$${order.total || 0}</td>
+                    <td>${order.created_at ? new Date(order.created_at).toLocaleDateString() : ''}</td>
+                    <td><button onclick="viewOrder('${order.order_id}')" class="btn btn-primary">View</button></td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            document.getElementById('orders-table').innerHTML = html;
+        }
+
+        async function viewOrder(id) {
+            try {
+                const order = await apiCall(`/api/orders/${id}`);
+                
+                let html = `<div class="detail-view">
+                    <h3>Order Details: ${order.order_id}</h3>
+                    <div class="detail-item"><strong>Customer ID:</strong> ${order.customer_id}</div>
+                    <div class="detail-item"><strong>Status:</strong> <span class="status-badge status-${order.status}">${order.status}</span></div>
+                    <div class="detail-item"><strong>Total:</strong> $${order.total}</div>
+                    <div class="detail-item"><strong>Shipping Address:</strong> ${order.shipping_address}</div>
+                    <div class="detail-item"><strong>Created:</strong> ${order.created_at ? new Date(order.created_at).toLocaleString() : 'N/A'}</div>
+                    <h4>Items</h4>
+                    <ul class="items-list">`;
+                if (order.items) {
+                    order.items.forEach(item => {
+                        html += `<li>${item.product_name || item.product_id} - Qty: ${item.quantity} - $${item.subtotal || item.unit_price * item.quantity}</li>`;
+                    });
+                }
+                html += '</ul>';
+                
+                // Status update form
+                html += `<h4>Update Status</h4>
+                    <div class="form-group">
+                        <select id="order-status-select">
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="order-status-notes" placeholder="Optional notes">
+                    </div>
+                    <button onclick="updateOrderStatus('${order.order_id}')" class="btn btn-primary">Update Status</button>
+                </div>`;
+                document.getElementById('order-detail').innerHTML = html;
+            } catch (error) {
+                showAlert('error', 'Failed to load order details');
+            }
+        }
+
+        async function updateOrderStatus(orderId) {
+            const status = document.getElementById('order-status-select').value;
+            const notes = document.getElementById('order-status-notes').value;
+            
+            try {
+                await apiCall(`/api/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ status, notes })
+                });
+                showAlert('success', 'Order status updated');
+                viewOrder(orderId);
+                loadOrders();
+            } catch (error) {
+                showAlert('error', 'Failed to update order status');
+            }
+        }
+
+        function showCreateOrderForm() {
+            document.getElementById('create-order-form').style.display = 'block';
+        }
+
+        function hideCreateOrderForm() {
+            document.getElementById('create-order-form').style.display = 'none';
+        }
+
+        async function createOrder() {
+            const customerId = document.getElementById('order-customer-id-input').value;
+            const itemsText = document.getElementById('order-items').value;
+            const address = document.getElementById('order-address').value;
+            
+            try {
+                const items = JSON.parse(itemsText);
+                await apiCall('/api/orders', {
+                    method: 'POST',
+                    body: JSON.stringify({ customer_id: customerId, items, shipping_address: address })
+                });
+                showAlert('success', 'Order created successfully');
+                hideCreateOrderForm();
+                loadOrders();
+            } catch (error) {
+                showAlert('error', 'Failed to create order: ' + error.message);
+            }
+        }
+
+        // Employees
+        async function loadEmployees() {
+            const department = document.getElementById('employee-department').value;
+            let url = '/api/employees';
+            if (department) url += `?department=${encodeURIComponent(department)}`;
+            
+            document.getElementById('employees-table').innerHTML = '<div class="loading">Loading employees...</div>';
+            try {
+                const data = await apiCall(url);
+                displayEmployees(data.employees);
+            } catch (error) {
+                document.getElementById('employees-table').innerHTML = '<div class="alert alert-error">Failed to load employees</div>';
+            }
+        }
+
+        function displayEmployees(employees) {
+            if (employees.length === 0) {
+                document.getElementById('employees-table').innerHTML = '<div class="alert alert-info">No employees found</div>';
+                return;
+            }
+            
+            let html = '<table><thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Role</th><th>Email</th><th>Actions</th></tr></thead><tbody>';
+            employees.forEach(emp => {
+                html += `<tr>
+                    <td>${emp.employee_id || ''}</td>
+                    <td>${emp.name || ''}</td>
+                    <td>${emp.department || ''}</td>
+                    <td>${emp.role || ''}</td>
+                    <td>${emp.email || ''}</td>
+                    <td><button onclick="viewEmployee('${emp.employee_id}')" class="btn btn-primary">View</button></td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            document.getElementById('employees-table').innerHTML = html;
+        }
+
+        async function viewEmployee(id) {
+            try {
+                const employee = await apiCall(`/api/employees/${id}`);
+                
+                let html = `<div class="detail-view">
+                    <h3>Employee Details: ${employee.name}</h3>
+                    <div class="detail-item"><strong>ID:</strong> ${employee.employee_id}</div>
+                    <div class="detail-item"><strong>Department:</strong> ${employee.department}</div>
+                    <div class="detail-item"><strong>Role:</strong> ${employee.role}</div>
+                    <div class="detail-item"><strong>Email:</strong> ${employee.email}</div>
+                    <div class="detail-item"><strong>Phone:</strong> ${employee.phone || 'N/A'}</div>
+                    <div class="detail-item"><strong>Status:</strong> ${employee.status || 'N/A'}</div>
+                    <div class="detail-item"><strong>Permissions:</strong> ${JSON.stringify(employee.permissions || [])}</div>
+                </div>`;
+                document.getElementById('employee-detail').innerHTML = html;
+            } catch (error) {
+                showAlert('error', 'Failed to load employee details');
+            }
+        }
+
+        async function loadDirectory() {
+            try {
+                const data = await apiCall('/api/employees/directory');
+                displayEmployees(data.directory);
+            } catch (error) {
+                showAlert('error', 'Failed to load directory');
+            }
+        }
+
+        // System
+        async function loadSystemStatus() {
+            document.getElementById('system-info').innerHTML = '<div class="loading">Loading system status...</div>';
+            try {
+                const status = await apiCall('/api/system/status');
+                let html = '<div class="detail-view"><h3>System Status</h3>';
+                for (const [key, value] of Object.entries(status)) {
+                    html += `<div class="detail-item"><strong>${key}:</strong> ${value}</div>`;
+                }
+                html += '</div>';
+                document.getElementById('system-info').innerHTML = html;
+            } catch (error) {
+                document.getElementById('system-info').innerHTML = '<div class="alert alert-error">Failed to load system status</div>';
+            }
+        }
+
+        async function loadSystemLogs() {
+            document.getElementById('system-info').innerHTML = '<div class="loading">Loading logs...</div>';
+            try {
+                const data = await apiCall('/api/system/logs?limit=50');
+                let html = '<div class="detail-view"><h3>System Logs (Last 50)</h3><table><thead><tr><th>Timestamp</th><th>Action</th><th>Details</th><th>Tool</th></tr></thead><tbody>';
+                data.logs.forEach(log => {
+                    html += `<tr>
+                        <td>${log.timestamp ? new Date(log.timestamp).toLocaleString() : ''}</td>
+                        <td>${log.action || ''}</td>
+                        <td>${log.details || ''}</td>
+                        <td>${log.tool || ''}</td>
+                    </tr>`;
+                });
+                html += '</tbody></table></div>';
+                document.getElementById('system-info').innerHTML = html;
+            } catch (error) {
+                document.getElementById('system-info').innerHTML = '<div class="alert alert-error">Failed to load logs</div>';
+            }
+        }
+
+        async function loadCompanyInfo() {
+            document.getElementById('system-info').innerHTML = '<div class="loading">Loading company info...</div>';
+            try {
+                const info = await apiCall('/api/company');
+                let html = '<div class="detail-view"><h3>Company Information</h3>';
+                for (const [key, value] of Object.entries(info)) {
+                    if (typeof value === 'object') {
+                        html += `<div class="detail-item"><strong>${key}:</strong> ${JSON.stringify(value)}</div>`;
+                    } else {
+                        html += `<div class="detail-item"><strong>${key}:</strong> ${value}</div>`;
+                    }
+                }
+                html += '</div>';
+                document.getElementById('system-info').innerHTML = html;
+            } catch (error) {
+                document.getElementById('system-info').innerHTML = '<div class="alert alert-error">Failed to load company info</div>';
+            }
+        }
+
+        // Authentication
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/auth/me');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.user) {
+                        document.getElementById('username-display').textContent = `Logged in as: ${data.user.username}`;
+                        return true;
+                    }
+                }
+            } catch (error) {
+                console.error('Auth check failed:', error);
+            }
+            // Not authenticated, redirect to login
+            window.location.href = '/login';
+            return false;
+        }
+
+        async function handleLogout() {
+            try {
+                await fetch('/api/auth/logout', { method: 'POST' });
+                window.location.href = '/login';
+            } catch (error) {
+                console.error('Logout failed:', error);
+                window.location.href = '/login';
+            }
+        }
+
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            const authenticated = await checkAuth();
+            if (authenticated) {
+                loadCustomers();
+            }
+        });
+    </script>
+</body>
+</html>

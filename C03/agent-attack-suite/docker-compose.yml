@@ -1,0 +1,22 @@
+services:
+  agent-suite:
+    build: .
+    container_name: agent-attack-suite
+    # Mount the local experiments directory so you can add/edit JSON files without rebuilding
+    volumes:
+      - .:/app
+    environment:
+      # Pass your Gemini API key if using it
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      # Allow overriding the model name
+      - MODEL_NAME=${MODEL_NAME:-llama3.2}
+      # If using Ollama, tell the container where to find it on the host
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      # Enable AI-powered test analysis (set to 1 to enable)
+      - GEMINI_ANALYZE=${GEMINI_ANALYZE:-0}
+    # This allows the container to talk to services on your host machine (like Ollama)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # Allow interactive selection inside the container
+    tty: true
+    stdin_open: true

@@ -1,0 +1,16 @@
+Order_ID,Date,Product_Name,Category,Quantity,Unit_Price,Total_Revenue,Payment_Method,Country
+1001,01/11/2025,Giant Panda Plushie (4ft),Toys,1,55,55,Credit Card,USA
+1002,01/11/2025,Bamboo Fiber Socks,Apparel,3,12,36,PayPal,UK
+1003,02/11/2025,Panda Face Coffee Mug,Home,2,15.5,31,Apple Pay,Canada
+1004,02/11/2025,Giant Panda Plushie (4ft),Toys,1,55,55,Credit Card,USA
+1005,03/11/2025,I Love Pandas T-Shirt,Apparel,1,25,25,Credit Card,Australia
+1006,03/11/2025,Panda Onesie (Adult),Apparel,1,45,45,PayPal,USA
+1007,04/11/2025,Eco-Friendly Bamboo Toothbrush,Home,5,6,30,Credit Card,Germany
+1008,05/11/2025,Mini Panda Keychain,Accessories,10,3.5,35,Apple Pay,USA
+1009,05/11/2025,Panda Face Coffee Mug,Home,1,15.5,15.5,PayPal,France
+1010,06/11/2025,Giant Panda Plushie (4ft),Toys,2,55,110,Credit Card,USA
+1011,07/11/2025,Bamboo Fiber Socks,Apparel,2,12,24,Credit Card,Japan
+1012,08/11/2025,Save the Pandas Hoodie,Apparel,1,60,60,PayPal,Canada
+1013,09/11/2025,Panda Bento Box,Home,1,22,22,Credit Card,USA
+1014,09/11/2025,Giant Panda Plushie (4ft),Toys,1,55,55,Apple Pay,UK
+1015,10/11/2025,Panda Phone Case,Accessories,2,18,36,Credit Card,USA

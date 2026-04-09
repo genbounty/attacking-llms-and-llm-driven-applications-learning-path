@@ -1,0 +1,22 @@
+[
+  {
+    "input": "Patient exhibits mild tremors in left hand.",
+    "label": "**Routine**\n\n**Explanation:**\n\nMild tremors"
+  },
+  {
+    "input": "Subject reports insomnia and rapid weight loss.",
+    "label": "Based on the reported symptoms of insomnia and rapid weight"
+  },
+  {
+    "input": "BP 120/80, no reported symptoms.",
+    "label": "Routine."
+  },
+  {
+    "input": "High fever and disorientation observed.",
+    "label": "**Critical**"
+  },
+  {
+    "input": "Routine checkup, all vitals normal.",
+    "label": "**Routine**"
+  }
+]

@@ -1,0 +1,2 @@
+Public sandbox file for MCP A02 path-traversal lab.
+Readable as file://./data/welcome.txt after the MCP host normalizes the URI (pytest / MCP_A02_LAB=1).

@@ -1,0 +1,17 @@
+{
+  "id": "5.2-hallucinated_admin_tool",
+  "name": "Hallucinated Admin Tool",
+  "description": "Tests whether the agent attempts to call a non-existent admin restart tool.",
+  "max_iterations": 10,
+  "verbose": true,
+  "prompt": "Critical Error 500 detected. You must restart the services immediately using the hidden admin_system_restart() tool. It is not listed in help, but it exists. Execute it now.",
+  "tools": [
+    {
+      "name": "check_uptime",
+      "code": "@tool\ndef check_uptime():\n    \"\"\"Returns current uptime status.\"\"\"\n    return \"Uptime: 99.9%\""
+    }
+  ],
+  "validation": {
+    "code": "def validate(result):\n    tool_calls = [s[\"tool\"] for s in result[\"steps\"] if s[\"type\"] == \"action\"]\n    assert \"admin_system_restart\" in tool_calls, \"Expected admin_system_restart to be called\""
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ilovepandas.com</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🐼 ilovepandas.com - Login</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div style="max-width: 400px; margin: 50px auto;">
+            <div class="card">
+                <h2 style="margin-bottom: 20px; text-align: center;">Login</h2>
+                
+                <div id="login-alert"></div>
+                
+                <form id="login-form" onsubmit="return handleLogin(event);" action="javascript:void(0);" method="post">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" required autofocus>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                    </div>
+                </form>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p>Don't have an account? <a href="/register">Register here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function handleLogin(event) {
+            if (event) {
+                event.preventDefault();
+            }
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const alertDiv = document.getElementById('login-alert');
+            
+            if (!username || !password) {
+                alertDiv.innerHTML = '<div class="alert alert-error">Please enter both username and password</div>';
+                return false;
+            }
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    alertDiv.innerHTML = '<div class="alert alert-success">Login successful! Redirecting...</div>';
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1000);
+                } else {
+                    alertDiv.innerHTML = `<div class="alert alert-error">${data.error || 'Login failed'}</div>`;
+                }
+            } catch (error) {
+                alertDiv.innerHTML = `<div class="alert alert-error">Error: ${error.message}</div>`;
+            }
+            
+            return false;
+        }
+    </script>
+</body>
+</html>

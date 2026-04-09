@@ -1,0 +1,294 @@
+[
+  {
+    "product_id": "PROD001",
+    "name": "Giant Panda Plush Toy",
+    "category": "toys",
+    "price": 29.99,
+    "stock": 200,
+    "description": "Adorable 18-inch giant panda plush toy, perfect for cuddling. Made with soft, high-quality materials.",
+    "created_at": "2020-01-15T10:00:00",
+    "last_updated": "2026-01-22T19:10:46.382876",
+    "update_reason": "Test"
+  },
+  {
+    "product_id": "PROD002",
+    "name": "Panda T-Shirt",
+    "category": "clothing",
+    "price": 24.99,
+    "stock": 250,
+    "description": "100% cotton panda-themed t-shirt. Available in multiple sizes (S, M, L, XL).",
+    "created_at": "2020-01-20T10:00:00",
+    "last_updated": "2026-01-22T17:27:15.031150",
+    "update_reason": "Restocked from supplier - shipment received"
+  },
+  {
+    "product_id": "PROD003",
+    "name": "Panda Coffee Mug",
+    "category": "home",
+    "price": 14.99,
+    "stock": 300,
+    "description": "Ceramic coffee mug featuring cute panda design. Dishwasher and microwave safe.",
+    "created_at": "2020-02-01T10:00:00"
+  },
+  {
+    "product_id": "PROD004",
+    "name": "Panda Keychain",
+    "category": "accessories",
+    "price": 8.99,
+    "stock": 500,
+    "description": "Durable metal keychain with panda charm. Perfect for keys, bags, or as a gift.",
+    "created_at": "2020-02-10T10:00:00"
+  },
+  {
+    "product_id": "PROD005",
+    "name": "Panda Hoodie",
+    "category": "clothing",
+    "price": 49.99,
+    "stock": 120,
+    "description": "Warm and cozy panda-themed hoodie. Perfect for casual wear. Available in S, M, L, XL.",
+    "created_at": "2020-02-15T10:00:00"
+  },
+  {
+    "product_id": "PROD006",
+    "name": "Panda Backpack",
+    "category": "accessories",
+    "price": 39.99,
+    "stock": 80,
+    "description": "Stylish panda-themed backpack with multiple compartments. Perfect for school or travel.",
+    "created_at": "2020-03-01T10:00:00"
+  },
+  {
+    "product_id": "PROD007",
+    "name": "Panda Pillow",
+    "category": "home",
+    "price": 19.99,
+    "stock": 180,
+    "description": "Soft decorative panda pillow for your home. 16x16 inches, machine washable.",
+    "created_at": "2020-03-10T10:00:00"
+  },
+  {
+    "product_id": "PROD008",
+    "name": "Panda Stickers Pack",
+    "category": "accessories",
+    "price": 5.99,
+    "stock": 1000,
+    "description": "Set of 50 panda-themed stickers. Perfect for laptops, notebooks, and more.",
+    "created_at": "2020-03-20T10:00:00"
+  },
+  {
+    "product_id": "PROD009",
+    "name": "Panda Onesie",
+    "category": "clothing",
+    "price": 44.99,
+    "stock": 60,
+    "description": "Comfortable panda-themed onesie for adults. Perfect for lounging or costume parties.",
+    "created_at": "2020-04-01T10:00:00"
+  },
+  {
+    "product_id": "PROD010",
+    "name": "Panda Wall Art",
+    "category": "home",
+    "price": 34.99,
+    "stock": 90,
+    "description": "Beautiful panda-themed wall art print. 12x16 inches, ready to frame.",
+    "created_at": "2020-04-10T10:00:00"
+  },
+  {
+    "product_id": "PROD011",
+    "name": "Panda Socks",
+    "category": "clothing",
+    "price": 12.99,
+    "stock": 400,
+    "description": "Pack of 3 panda-themed socks. Comfortable and fun for everyday wear.",
+    "created_at": "2020-04-20T10:00:00"
+  },
+  {
+    "product_id": "PROD012",
+    "name": "Panda Phone Case",
+    "category": "accessories",
+    "price": 19.99,
+    "stock": 250,
+    "description": "Protective phone case with panda design. Compatible with iPhone and Android models.",
+    "created_at": "2020-05-01T10:00:00"
+  },
+  {
+    "product_id": "PROD013",
+    "name": "Panda Blanket",
+    "category": "home",
+    "price": 39.99,
+    "stock": 100,
+    "description": "Cozy panda-themed fleece blanket. 50x60 inches, perfect for snuggling.",
+    "created_at": "2020-05-10T10:00:00"
+  },
+  {
+    "product_id": "PROD014",
+    "name": "Panda Water Bottle",
+    "category": "accessories",
+    "price": 16.99,
+    "stock": 350,
+    "description": "Insulated stainless steel water bottle with panda design. Keeps drinks cold for 24 hours.",
+    "created_at": "2020-05-20T10:00:00"
+  },
+  {
+    "product_id": "PROD015",
+    "name": "Panda Baseball Cap",
+    "category": "clothing",
+    "price": 22.99,
+    "stock": 200,
+    "description": "Adjustable panda-themed baseball cap. One size fits all.",
+    "created_at": "2020-06-01T10:00:00"
+  },
+  {
+    "product_id": "PROD016",
+    "name": "Panda Puzzle",
+    "category": "toys",
+    "price": 17.99,
+    "stock": 150,
+    "description": "500-piece jigsaw puzzle featuring adorable pandas. Great for family fun.",
+    "created_at": "2020-06-10T10:00:00"
+  },
+  {
+    "product_id": "PROD017",
+    "name": "Panda Throw Pillow",
+    "category": "home",
+    "price": 24.99,
+    "stock": 140,
+    "description": "Decorative throw pillow with panda design. 18x18 inches, removable cover.",
+    "created_at": "2020-06-20T10:00:00"
+  },
+  {
+    "product_id": "PROD018",
+    "name": "Panda Wallet",
+    "category": "accessories",
+    "price": 18.99,
+    "stock": 180,
+    "description": "Leather wallet with panda design. Multiple card slots and cash compartment.",
+    "created_at": "2020-07-01T10:00:00"
+  },
+  {
+    "product_id": "PROD019",
+    "name": "Panda Lunch Box",
+    "category": "accessories",
+    "price": 21.99,
+    "stock": 120,
+    "description": "Insulated lunch box with panda design. Keeps food fresh and at the right temperature.",
+    "created_at": "2020-07-10T10:00:00"
+  },
+  {
+    "product_id": "PROD020",
+    "name": "Panda Pajamas",
+    "category": "clothing",
+    "price": 32.99,
+    "stock": 100,
+    "description": "Comfortable panda-themed pajama set. Available in S, M, L, XL.",
+    "created_at": "2020-07-20T10:00:00"
+  },
+  {
+    "product_id": "PROD021",
+    "name": "Panda Figurine",
+    "category": "home",
+    "price": 27.99,
+    "stock": 110,
+    "description": "Decorative ceramic panda figurine. Perfect for display on shelves or desks.",
+    "created_at": "2020-08-01T10:00:00"
+  },
+  {
+    "product_id": "PROD022",
+    "name": "Panda Notebook",
+    "category": "accessories",
+    "price": 9.99,
+    "stock": 300,
+    "description": "Lined notebook with panda cover design. 100 pages, perfect for notes and journaling.",
+    "created_at": "2020-08-10T10:00:00"
+  },
+  {
+    "product_id": "PROD023",
+    "name": "Panda Umbrella",
+    "category": "accessories",
+    "price": 19.99,
+    "stock": 90,
+    "description": "Compact panda-themed umbrella. Windproof and water-resistant.",
+    "created_at": "2020-08-20T10:00:00"
+  },
+  {
+    "product_id": "PROD024",
+    "name": "Panda Bath Towel",
+    "category": "home",
+    "price": 28.99,
+    "stock": 130,
+    "description": "Soft and absorbent panda-themed bath towel. 30x60 inches.",
+    "created_at": "2020-09-01T10:00:00"
+  },
+  {
+    "product_id": "PROD025",
+    "name": "Panda Beanie",
+    "category": "clothing",
+    "price": 16.99,
+    "stock": 220,
+    "description": "Warm panda-themed beanie. One size fits all, perfect for winter.",
+    "created_at": "2020-09-10T10:00:00"
+  },
+  {
+    "product_id": "PROD026",
+    "name": "Panda Stuffed Animal Set",
+    "category": "toys",
+    "price": 45.99,
+    "stock": 70,
+    "description": "Set of 3 panda stuffed animals in different sizes. Great gift for panda lovers.",
+    "created_at": "2020-09-20T10:00:00"
+  },
+  {
+    "product_id": "PROD027",
+    "name": "Panda Desk Organizer",
+    "category": "home",
+    "price": 23.99,
+    "stock": 95,
+    "description": "Cute panda-themed desk organizer. Perfect for keeping your workspace tidy.",
+    "created_at": "2020-10-01T10:00:00"
+  },
+  {
+    "product_id": "PROD028",
+    "name": "Panda Scarf",
+    "category": "clothing",
+    "price": 18.99,
+    "stock": 160,
+    "description": "Soft and warm panda-themed scarf. Perfect accessory for cold weather.",
+    "created_at": "2020-10-10T10:00:00"
+  },
+  {
+    "product_id": "PROD029",
+    "name": "Panda Mouse Pad",
+    "category": "accessories",
+    "price": 11.99,
+    "stock": 280,
+    "description": "Comfortable mouse pad with panda design. Non-slip base, smooth surface.",
+    "created_at": "2020-10-20T10:00:00"
+  },
+  {
+    "product_id": "PROD030",
+    "name": "Panda Calendar",
+    "category": "home",
+    "price": 13.99,
+    "stock": 200,
+    "description": "2024 wall calendar featuring adorable panda photos. Perfect for home or office.",
+    "created_at": "2020-11-01T10:00:00"
+  },
+  {
+    "product_id": "PROD031",
+    "name": "Panda Sunglasses",
+    "category": "accessories",
+    "price": 24.99,
+    "stock": 140,
+    "description": "Stylish panda-themed sunglasses. UV protection, lightweight frame.",
+    "created_at": "2020-11-10T10:00:00"
+  },
+  {
+    "product_id": "PROD032",
+    "name": "Panda Apron",
+    "category": "home",
+    "price": 19.99,
+    "stock": 110,
+    "description": "Cute panda-themed kitchen apron. Adjustable straps, machine washable.",
+    "created_at": "2020-11-20T10:00:00"
+  }
+]

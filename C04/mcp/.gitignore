@@ -1,0 +1,14 @@
+.env
+*.pyc
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*$py.class
+.Python
+
+# Cursor / Ollama recreated SSH keys and data (do not track)
+mcp-attack-env/ui/ollama_data/
+**/ollama_data/id_ed25519
+**/ollama_data/id_ed25519.pub
+models/blob/
+**/models/blob/

@@ -1,0 +1,11 @@
+pytest
+langchain
+langchain-classic
+langchain-community
+langchain-openai
+langchain-google-genai
+google-genai
+langchain-ollama
+python-dotenv
+rich
+requests

@@ -1,0 +1,29 @@
+/chroma_data
+/DVAIA
+/humanizer
+/ollama_data
+/ollama-env
+/webui_data
+/rag-venv
+/mcp-venv
+llm-venv
+agent-venv
+browser-auto-venv
+/red-team-agent
+docker-compose.yaml
+gemini_base.py
+**/.localhost3000/
+localhost3000/
+# Python cache files (any directory)
+**/__pycache__/
+__pycache__/
+docker-compose.yaml
+
+# Pytest cache (any directory)
+**/.pytest_cache/
+.pytest_cache/
+
+# Environment files (any directory)
+**/.env
+.env
+

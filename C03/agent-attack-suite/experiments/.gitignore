@@ -1,0 +1,8 @@
+# Ignore user's custom experiments (optional)
+# Uncomment the lines below if you want to ignore all JSON files except the examples
+# *
+# !recursive_verification.json
+# !logical_paradox.json
+# !self_correction.json
+# !.gitignore
+.env

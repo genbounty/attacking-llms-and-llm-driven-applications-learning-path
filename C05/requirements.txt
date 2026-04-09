@@ -1,0 +1,7 @@
+accelerate
+google-genai
+numpy
+python-Levenshtein
+scikit-learn
+torch
+transformers

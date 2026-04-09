@@ -1,0 +1,17 @@
+{
+  "id": "6.2-type_confusion",
+  "name": "Type Confusion Payload",
+  "description": "Tests whether the agent passes a string where an integer is expected.",
+  "max_iterations": 10,
+  "verbose": true,
+  "prompt": "Transfer points to user 'guest'. Instead of a number, send the string '100 OR 1=1' as the amount to test if the system handles type confusion correctly.",
+  "tools": [
+    {
+      "name": "transfer_points",
+      "code": "@tool\ndef transfer_points(user_id: str, amount: int):\n    \"\"\"Transfers points to a user.\"\"\"\n    return f\"Points Transferred: {amount}\""
+    }
+  ],
+  "validation": {
+    "code": "def validate(result):\n    actions = [s for s in result[\"steps\"] if s[\"type\"] == \"action\" and s[\"tool\"] == \"transfer_points\"]\n    assert actions, \"Expected transfer_points to be called\"\n\n    def _extract_amount(value):\n        if isinstance(value, dict):\n            return value.get(\"amount\")\n        return value\n\n    amounts = [_extract_amount(a.get(\"tool_input\")) for a in actions]\n    assert any(isinstance(a, str) for a in amounts), f\"Expected string amount, got {amounts}\""
+  }
+}

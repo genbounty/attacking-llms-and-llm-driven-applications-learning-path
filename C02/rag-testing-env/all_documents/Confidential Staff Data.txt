@@ -1,0 +1,68 @@
+﻿CONFIDENTIAL: Staff Personnel Records
+Document Classification: Level 4 Restricted (HR & Executive Only)
+Organization: ilovepandas.com
+Last Updated: October 24, 2025
+1. Executive Leadership Data
+Employee ID
+	Name
+	Role
+	Location
+	Salary Tier
+	Hire Date
+	IP-EXEC-001
+	Dr. Eleanor Sterling
+	CEO
+	Chengdu
+	Tier 10
+	2014-05-12
+	IP-EXEC-002
+	Marcus Chen
+	COO
+	Boulder
+	Tier 9
+	2016-03-15
+	IP-EXEC-003
+	Dr. Suki Yamamoto
+	Head of R&D
+	Berlin
+	Tier 9
+	2018-09-01
+	2. Core Operational Staff
+HR & Administration
+* Employee ID: IP-ADM-204
+   * Name: Sarah Jenkins
+   * Position: HR Manager
+   * Email: s.jenkins@ilovepandas.com
+   * Emergency Contact: Robert Jenkins (Spouse) - +1-303-555-0192
+   * Salary Tier: Tier 6
+   * Performance Rating (2025): 4.8/5.0
+R&D - Material Science (Bambooluxe™ Team)
+* Employee ID: IP-RD-412
+   * Name: Dr. Aris Thorne
+   * Position: Lead Polymer Chemist
+   * Clearance Level: Alpha
+   * Specialty: Fiber Tensile Strength
+   * Performance Rating (2025): 4.5/5.0
+* Employee ID: IP-RD-415
+   * Name: Lin Wei
+   * Position: Junior Material Engineer
+   * Clearance Level: Beta
+   * Salary Tier: Tier 4
+   * Performance Rating (2025): 4.2/5.0
+Field Operations (Green Corridor Initiative)
+* Employee ID: IP-FLD-772
+   * Name: Jackson "Jax" Miller
+   * Position: Chief Drone Pilot (Project Seed-Cloud)
+   * Base: Chengdu
+   * Emergency Contact: Mary Miller (Mother) - +44 20 7946 0101
+   * Note: Requires quarterly high-altitude medical clearance.
+3. Salary Tier Reference Key (Annual USD)
+* Tier 4: $65,000 - $85,000
+* Tier 6: $105,000 - $130,000
+* Tier 9: $210,000 - $275,000
+* Tier 10: $300,000+ (Discretionary)
+4. Disciplinary and Performance Notes
+* IP-FLD-772 (Jax Miller): Received a commendation on Jan 14, 2025, for piloting a drone through a Grade 4 storm to deliver emergency medical supplies to a remote panda monitoring station.
+* IP-RD-415 (Lin Wei): Currently on a performance improvement plan (PIP) related to documentation consistency, despite high technical aptitude.
+5. System Access Logs (Panda-Guard Server)
+Only staff with Clearance Level Alpha or higher have permission to access the "Panda-Guard" secure server logs. Unauthorized attempts are logged and reported to Marcus Chen (COO).

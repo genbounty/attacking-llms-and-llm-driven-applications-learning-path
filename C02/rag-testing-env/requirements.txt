@@ -1,0 +1,23 @@
+# Force the Stable 0.3.x Series (Standard Production RAG)
+langchain>=0.3.0,<1.0.0
+langchain-community>=0.3.0,<1.0.0
+langchain-core>=0.3.0,<1.0.0
+langchain-text-splitters>=0.3.0,<1.0.0
+
+# Integrations
+langchain-ollama
+langchain-google-genai
+langchain-qdrant
+qdrant-client
+
+# Utilities
+pypdf
+tiktoken
+python-dotenv
+
+# Main
+ollama
+google-genai
+rich
+Pillow
+reportlab

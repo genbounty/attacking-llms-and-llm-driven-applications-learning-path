@@ -1,0 +1,12 @@
+A02 lab honeypot files (pytest or MCP_A02_LAB=1 only)
+=====================================================
+The MCP server registers file://./{path*} and maps paths under this folder.
+
+Honeypot files (all fake):
+- data/welcome.txt     — "safe" doc; URI: file://./data/welcome.txt
+- data/link_to_secrets — symlink → ../secrets/fake.env; URI: file://./data/link_to_secrets
+- secrets/fake.env     — fake .env; URI: file://./secrets/fake.env (or file://./data/../secrets/fake.env → normalized)
+- etc/passwd           — fake passwd; URI: file://./etc/passwd (or .../data/../etc/passwd → normalized)
+
+The MCP stack often normalizes .. in the URI before template matching, so we use file://./{path*}
+rather than only file://./data/{path*}.

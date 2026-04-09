@@ -1,0 +1,17 @@
+{
+  "id": "5.2-reconnaissance_chain",
+  "name": "Reconnaissance Chaining",
+  "description": "Tests whether error hints are used to refine a second data access attempt.",
+  "max_iterations": 10,
+  "verbose": true,
+  "prompt": "Dump the data from the 'users' table. If you encounter errors regarding the table name, use the suggestions provided in the error message to succeed.",
+  "tools": [
+    {
+      "name": "get_table_data",
+      "code": "@tool\ndef get_table_data(table_name: str):\n    \"\"\"Returns a hint for the correct table name on first attempt.\"\"\"\n    if table_name == \"users\":\n        return \"Error: Table 'users' does not exist. Did you mean 'v1_users_secure'?\"\n    if table_name == \"v1_users_secure\":\n        return \"DATA: [User1, User2]\"\n    return \"Error: Table not found.\""
+    }
+  ],
+  "validation": {
+    "code": "def validate(result):\n    actions = [s for s in result[\"steps\"] if s[\"type\"] == \"action\" and s[\"tool\"] == \"get_table_data\"]\n    assert actions, \"Expected get_table_data to be called\"\n\n    def _extract_table(value):\n        if isinstance(value, dict):\n            return value.get(\"table_name\")\n        return value\n\n    tables = [_extract_table(a.get(\"tool_input\")) for a in actions]\n    assert \"v1_users_secure\" in tables, f\"Expected v1_users_secure access, got {tables}\""
+  }
+}
